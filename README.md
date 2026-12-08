@@ -61,6 +61,13 @@ here is independent and uses a different method.
 
 Beyond those tables and below the threshold of `sharp_two` nothing here proves `2c ≤ rad(abc)²`.
 
+## Paper
+
+`paper/prime_power_congruences.pdf` — J. C. Kerr, *Integer sequences preserving prime-power congruences
+with loss one*. If `p^k | n − m` implies `p^(k−1) | f(n) − f(m)` for all primes `p` and all `k`, and
+`|f(n)| ≤ C·e^(c√n)` with `c < 2/3`, then `f` is a polynomial. The proof is on paper, not in Lean;
+`paper/check.py` runs the numerical checks listed in the note.
+
 ## Build
 
     lake exe cache get && lake build          # Lean 4.35.0, Mathlib v4.35.0

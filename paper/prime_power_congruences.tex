@@ -1,0 +1,157 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\title[Prime-power congruences with loss one]{Integer sequences preserving prime-power congruences with loss one}
+\author{James C. Kerr}
+\date{8 December 2026}
+\begin{document}
+\begin{abstract}
+Let $f\colon\N\to\Z$ satisfy $f(n)\equiv f(m) \pmod{p^{k-1}}$ whenever $n\equiv m \pmod{p^k}$, for
+every prime $p$ and every $k\ge 1$. We show that such $f$ are exactly the sequences whose $n$th
+finite difference at $0$ is divisible by $\operatorname{lcm}(1,\dots,n)/\prod_{p\le n}p$, and that $f$
+is a polynomial as soon as $|f(n)|\le e^{c\sqrt n}$ for some $c<2/3$. This is the part of the
+theorem of Hall and Ruzsa on congruence preserving sequences that uses only the congruences modulo
+$p^k$ with $k\ge 2$; the theorems of Perelli and Zannier use only those modulo primes.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+A sequence $f\colon\N=\{0,1,2,\dots\}\to\Z$ is a \emph{pseudo-polynomial} if $f(n+k)\equiv f(n)
+\pmod k$ for all $n,k$. Hall \cite{Hall} and Ruzsa \cite{Ruzsa} proved that a pseudo-polynomial with
+$f(n)\ll\theta^n$, $\theta<e-1$, is a polynomial, and Ruzsa conjectured that $\theta<e$ suffices.
+Perelli and Zannier \cite{PZ} and Zannier \cite{Z} reached $e^{0.66}$ and $e^{0.75}$, using only the
+congruences $f(n+p)\equiv f(n)\pmod p$ for primes $p$; such sequences are called primary
+pseudo-polynomials in \cite{DR}. See \cite{D} for a recent account.
+
+Here we keep the other half of the congruences and weaken it. Say that $f$ satisfies condition
+(A) if
+\begin{equation}\tag{A}
+p^k\mid n-m\ \Longrightarrow\ p^{k-1}\mid f(n)-f(m)\qquad\text{for all primes $p$, all $k\ge1$, all }n,m\in\N .
+\end{equation}
+Equivalently, $(n-m)/\operatorname{rad}(n-m)$ divides $f(n)-f(m)$, where $\operatorname{rad}$ is the
+product of the distinct prime divisors. Nothing is assumed modulo primes. Write
+$d_n=\operatorname{lcm}(1,\dots,n)$, $P_n=\prod_{p\le n}p$ and
+\[
+M_n=\frac{d_n}{P_n}=\prod_{p\le n}p^{\lfloor \log n/\log p\rfloor-1},\qquad M_0=1,
+\]
+so that $\log M_n=\psi(n)-\vartheta(n)=\vartheta(n^{1/2})+\vartheta(n^{1/3})+\cdots\sim\sqrt n$. Let
+$b_n=\sum_{i=0}^n(-1)^{n-i}\binom ni f(i)$, so that $f(n)=\sum_{j\ge0}b_j\binom nj$.
+
+\begin{proposition}\label{char}
+$f$ satisfies \textup{(A)} if and only if $M_n\mid b_n$ for every $n\ge0$.
+\end{proposition}
+
+\begin{theorem}\label{main}
+Let $f\colon\N\to\Z$ satisfy \textup{(A)} and $|f(n)|\le C e^{c\sqrt n}$ for all $n$, with constants
+$C$ and $c<2/3$. Then there is a polynomial $P\in\Q[x]$ with $f(n)=P(n)$ for all $n$.
+\end{theorem}
+
+By Proposition \ref{char} the sequence $f(n)=\sum_j M_j\binom nj$ satisfies (A) and is not a
+polynomial; it grows like $2^{n+o(n)}$. So some growth condition is needed, and the range between
+$e^{(2/3)\sqrt n}$ and exponential growth is left open here. Polynomials in $\Z[x]$ satisfy (A), but
+an integer-valued polynomial need not: $\binom n4$ fails at $p=2$, $k=2$, $n=4$, $m=0$.
+
+\section{Proofs}
+
+\begin{proof}[Proof of Proposition \ref{char}]
+Fix a prime $p$ and regard $f$ as a function $\N\to\Q_p$. Its first divided difference is
+$\delta_1f(n,m)=(f(n)-f(m))/(n-m)$, and condition (A) at $p$ says exactly that
+$|\delta_1 f(n,m)|_p\le p$ for all $n\ne m$. By formula (1) of O'Desky \cite{OD} with $m=1$, where
+$\tau_{p,1}(n)=\lfloor\log n/\log p\rfloor$,
+\[
+\sup_{n\ne m}|\delta_1f(n,m)|_p=\sup_{n\ge1}|b_n|_p\,p^{\lfloor \log n/\log p\rfloor}.
+\]
+Hence (A) holds at $p$ if and only if $v_p(b_n)\ge\lfloor\log n/\log p\rfloor-1$ for all $n\ge1$.
+Since $b_n\in\Z$, this is $v_p(b_n)\ge v_p(M_n)$. Taking all primes gives the claim.
+\end{proof}
+
+For $N\ge0$ let $H_N=\det\bigl(f(i+j)\bigr)_{0\le i,j\le N}$.
+
+\begin{lemma}\label{hankel}
+$H_N=\det\bigl(b_{i+j}\bigr)_{0\le i,j\le N}$, and if $f$ satisfies \textup{(A)} then
+$\prod_{i=1}^N M_i$ divides $H_N$.
+\end{lemma}
+\begin{proof}
+With $L=\bigl((-1)^{i-k}\binom ik\bigr)_{0\le i,k\le N}$, which is lower triangular with unit
+diagonal, one has $\bigl(b_{i+j}\bigr)=L\,\bigl(f(k+l)\bigr)\,L^{T}$, because
+$\sum_{k,l}(-1)^{i-k}(-1)^{j-l}\binom ik\binom jl f(k+l)=\sum_{r}(-1)^{i+j-r}\binom{i+j}{r}f(r)$ by
+Vandermonde's identity. This gives the first claim. For the second, fix $p$ and put
+$e(n)=v_p(M_n)$, which is non-decreasing in $n$. Each term of the expansion of
+$\det(b_{i+j})$ is $\pm\prod_i b_{i+\sigma(i)}$ for a permutation $\sigma$ of $\{0,\dots,N\}$, and
+by Proposition \ref{char}
+\[
+v_p\Bigl(\prod_i b_{i+\sigma(i)}\Bigr)\ \ge\ \sum_i e(i+\sigma(i))\ \ge\ \sum_i\tfrac12\bigl(e(i)+e(\sigma(i))\bigr)=\sum_{i=0}^N e(i),
+\]
+since $e(i+\sigma(i))\ge\max(e(i),e(\sigma(i)))$.
+\end{proof}
+
+\begin{lemma}\label{size}
+If $|f(n)|\le Ce^{c\sqrt n}$ then $|H_N|\le (N+1)!\,C^{N+1}e^{c(N+1)\sqrt N}$.
+\end{lemma}
+\begin{proof}
+Each of the $(N+1)!$ terms of the determinant is at most
+$C^{N+1}\exp\bigl(c\sum_i\sqrt{i+\sigma(i)}\bigr)$, and by concavity of the square root
+$\sum_{i=0}^N\sqrt{i+\sigma(i)}\le (N+1)\sqrt{\tfrac1{N+1}\sum_i(i+\sigma(i))}=(N+1)\sqrt N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+\emph{Step 1: $H_N=0$ for all large $N$.} Since $\log M_i\ge\vartheta(\sqrt i)$ and
+$\vartheta(x)\sim x$, we have $\sum_{i\le N}\log M_i\ge(\tfrac23-\varepsilon)N^{3/2}$ for every
+$\varepsilon>0$ and all large $N$. By Lemma \ref{hankel}, either $H_N=0$ or
+$\log|H_N|\ge(\tfrac23-\varepsilon)N^{3/2}$. By Lemma \ref{size},
+$\log|H_N|\le cN^{3/2}+O(N\log N)$. As $c<2/3$, the second alternative fails for large $N$.
+
+\emph{Step 2: rationality.} By Kronecker's criterion, $F(z)=\sum_{n\ge0}f(n)z^n$ is a rational
+function. By Fatou's lemma $F=A/B$ with $A,B\in\Z[z]$ coprime and $B(0)=1$. The series converges
+for $|z|<1$, so all zeros of $B$ have modulus at least $1$; the reciprocal polynomial of $B$ is then
+monic with integer coefficients and all roots of modulus at most $1$, so by Kronecker's theorem its
+roots are roots of unity. Hence there are $q\ge1$, $n_0$ and polynomials $P_0,\dots,P_{q-1}\in\Q[x]$
+with $f(n)=P_r(n)$ for $n\ge n_0$, $n\equiv r\pmod q$.
+
+\emph{Step 3: one polynomial.} Let $D\ge1$ be an integer with $DP_r\in\Z[x]$ for all $r$, and let
+$p$ be a prime not dividing $qD$. Fix residues $r,r'$ and $n\ge n_0$ with $n\equiv r\pmod q$. For
+each $k$ choose $m\ge n_0$ with $m\equiv r'\pmod q$ and $m\equiv n\pmod{p^k}$. By (A),
+$p^{k-1}\mid f(n)-f(m)=P_r(n)-P_{r'}(m)$, and $p^k\mid DP_{r'}(m)-DP_{r'}(n)$. So $p^{k-1}$ divides
+$D\bigl(P_r(n)-P_{r'}(n)\bigr)$ for every $k$, whence $P_r(n)=P_{r'}(n)$. This holds for infinitely
+many $n$, so $P_r=P_{r'}=:P$. Finally let $n<n_0$. Choosing $m\ge n_0$ with $m\equiv n\pmod{p^k}$
+gives in the same way $p^{k-1}\mid D\bigl(f(n)-P(n)\bigr)$ for every $k$, so $f(n)=P(n)$.
+\end{proof}
+
+\begin{remark}
+The constant $2/3$ comes from the crude bounds of Lemmas \ref{hankel} and \ref{size}; we have not
+tried to optimise it, and we do not know the true threshold.
+\end{remark}
+
+\begin{remark}[Numerical checks]
+The script \texttt{check.py} accompanying this note verifies, for sequences of length $90$:
+both directions of Proposition \ref{char} on random examples (sequences built from multiples of
+$M_n$ satisfy (A); sequences built value by value from the congruences (A) alone have $M_n\mid b_n$);
+the identity and the divisibility of Lemma \ref{hankel}; and that
+$\sum_{i\le N}\log M_i\big/\tfrac23N^{3/2}$ equals $1.24,\ 1.23,\ 1.17,\ 1.12$ at
+$N=10^3,10^4,10^5,10^6$. The proofs above have not been formalized in a proof assistant.
+\end{remark}
+
+\subsection*{Acknowledgement} This note was prepared with the assistance of Claude (Anthropic).
+The literature search covered the papers cited below; the author is not aware of an earlier
+statement of Theorem \ref{main} but has not made an exhaustive search.
+
+\begin{thebibliography}{9}
+\bibitem{D} \'E. Delaygue, \emph{On Ruzsa's conjecture on congruence preserving functions}, arXiv:2502.13068.
+\bibitem{DR} \'E. Delaygue and T. Rivoal, \emph{On primary pseudo-polynomials (around Ruzsa's conjecture)}, arXiv:2102.01534.
+\bibitem{Hall} R. R. Hall, \emph{On pseudo-polynomials}, Mathematika \textbf{18} (1971), 71--77.
+\bibitem{OD} A. O'Desky, \emph{Functions with integer-valued divided differences}, arXiv:2005.08833.
+\bibitem{PZ} A. Perelli and U. Zannier, \emph{On recurrent mod $p$ sequences}, J. reine angew. Math. \textbf{348} (1984), 135--146.
+\bibitem{Ruzsa} I. Z. Ruzsa, \emph{On congruence preserving functions} (Hungarian), Mat. Lapok \textbf{22} (1971), 125--134.
+\bibitem{Z} U. Zannier, \emph{On periodic mod $p$ sequences and $G$-functions}, Manuscripta Math. \textbf{90} (1996), 391--402.
+\end{thebibliography}
+\end{document}
