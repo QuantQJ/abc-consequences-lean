@@ -74,6 +74,11 @@ with loss one*. If `p^k | n − m` implies `p^(k−1) | f(n) − f(m)` for all p
     cc -O2 -o big search/big.c -lm
     for i in $(seq 0 11); do ./big 1000000000000000 2 $i 12 & done; wait
 
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/abc-consequences-lean/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
+
 ## Licence
 
 Apache-2.0. The Lean proofs and the search program were written with Claude (Anthropic).
