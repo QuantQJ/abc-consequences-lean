@@ -15,8 +15,13 @@ coprime positive `a + b = c`,
 
     c ≤ K_n · rad(abc)^(1 + 1/(n+1)),     K_n = 2^2^2^(12n + 90).
 
-That file ends in `sorry`; no proof has been released. `AbcStatementDefs.lean` restates its four
-definitions under the same names.
+In that package the file ends in `sorry`. Lean proofs of the package's statements were received by
+A. Sutherland on 12 December 2026 and are published in a readable edition at
+[AndrewVSutherland/alpoge-anon-claude](https://github.com/AndrewVSutherland/alpoge-anon-claude); his
+[verification page](https://math.mit.edu/~drew/alpoge-anon-claude/) (updated 16 December 2026) lists
+`AbcInequalityRationals.Statement` as passing every check. The theorems in this repository still take
+the statement as a hypothesis; they do not import that proof. `AbcStatementDefs.lean` restates the
+file's four definitions under the same names.
 
 **(B) The subexponential bound.** R. Zhang, Zenodo
 [10.5281/zenodo.24407807](https://doi.org/10.5281/zenodo.24407807): for every `ε > 0` there is

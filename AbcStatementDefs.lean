@@ -3,9 +3,11 @@ import Mathlib
 /-!
 The abc inequality over the rationals, in the form of the file `AbcInequalityRationals.lean` of
 L. Alpöge's statements package of 7 December 2026.  The four definitions below restate that file's
-definitions under the same names and namespace.  That file ends with `theorem statement : Statement := sorry`;
-no proof has been released.  Nothing here asserts the inequality: the other files take
-`AbcInequality` as a hypothesis.
+definitions under the same names and namespace.  In that package the file ends with
+`theorem statement : Statement := sorry`.  A Lean proof of `AbcInequalityRationals.Statement` has since been
+published (github.com/AndrewVSutherland/alpoge-anon-claude) and passes A. Sutherland's independent checks
+(math.mit.edu/~drew/alpoge-anon-claude, page of 16 December 2026).  Nothing here asserts the inequality or
+imports that proof: the other files take `AbcInequality` as a hypothesis.
 -/
 
 set_option autoImplicit false
